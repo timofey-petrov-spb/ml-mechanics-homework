@@ -1,0 +1,8 @@
+model,tn,fp,fn,tp
+dummy,0,25,0,45
+logit,18,7,3,42
+knn,10,15,3,42
+svm,24,1,2,43
+tree,20,5,4,41
+forest,22,3,2,43
+boost,22,3,2,43

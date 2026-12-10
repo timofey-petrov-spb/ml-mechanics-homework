@@ -1,0 +1,54 @@
+{
+  "n_train": 4800,
+  "n_val": 1200,
+  "n_test": 10000,
+  "config": {
+    "width": 32,
+    "depth": 2,
+    "activation": "relu",
+    "lr": 0.003,
+    "batch": 256,
+    "decay": 0.0001,
+    "optim": "adamw"
+  },
+  "seed": 123067,
+  "positive_test": 5012,
+  "clean": {
+    "network": {
+      "ba": 0.9953026129430504,
+      "log_loss": 0.016444817185401917,
+      "p_upper": 0.0,
+      "predicted_positive": 5001,
+      "true_positive": 4983
+    },
+    "constant": {
+      "ba": 0.5,
+      "log_loss": 0.693144305557211,
+      "p_upper": 1.0,
+      "predicted_positive": 10000,
+      "true_positive": 5012
+    },
+    "best_epoch": 78,
+    "stop_epoch": 90,
+    "fit_seconds": 0.61174690000189
+  },
+  "shuffled": {
+    "network": {
+      "ba": 0.503364659380438,
+      "log_loss": 0.6935622096061707,
+      "p_upper": 0.2548969181683478,
+      "predicted_positive": 4314,
+      "true_positive": 2179
+    },
+    "constant": {
+      "ba": 0.5,
+      "log_loss": 0.693144305557211,
+      "p_upper": 1.0,
+      "predicted_positive": 10000,
+      "true_positive": 5012
+    },
+    "best_epoch": 9,
+    "stop_epoch": 21,
+    "fit_seconds": 0.15362099999765633
+  }
+}

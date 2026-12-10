@@ -1,0 +1,39 @@
+{
+  "n": 540,
+  "p": 18,
+  "n_train": 360,
+  "n_test": 180,
+  "failures": 46,
+  "missing": 0,
+  "constant": [],
+  "duplicates": 0,
+  "min": 0.0002193603716376,
+  "max": 0.999941788369324,
+  "train_sd_min": 0.28895783777856493,
+  "train_sd_max": 0.28924609130908774,
+  "outside_train_fences": 0,
+  "strata_min": 180,
+  "strata_max": 180,
+  "max_abs_corr": 0.05362272876510649,
+  "corr_pair": [
+    "ah_corr",
+    "ah_bolus"
+  ],
+  "series": [
+    {
+      "study": 1,
+      "n": 180,
+      "failed": 20
+    },
+    {
+      "study": 2,
+      "n": 180,
+      "failed": 12
+    },
+    {
+      "study": 3,
+      "n": 180,
+      "failed": 14
+    }
+  ]
+}

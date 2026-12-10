@@ -1,0 +1,518 @@
+{
+  "n_train": 360,
+  "n_test": 180,
+  "p": 5,
+  "min_samples": 10,
+  "resample_pairs": 25,
+  "subsample_fraction": 0.8,
+  "chosen": {
+    "KMeans": {
+      "method": "KMeans",
+      "k": 6,
+      "n_clusters": 6,
+      "sizes": [
+        68,
+        50,
+        56,
+        72,
+        58,
+        56
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.1676799637476948,
+      "dbi": 1.417796418060048,
+      "ari_median": 0.498533348804039,
+      "ari_q25": 0.38569902002346174,
+      "ari_q75": 0.5971719003803012,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    "Ward": {
+      "method": "Ward",
+      "k": 5,
+      "n_clusters": 5,
+      "sizes": [
+        62,
+        78,
+        60,
+        45,
+        115
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.10987664941460237,
+      "dbi": 1.8226129658643593,
+      "ari_median": 0.3034539732003142,
+      "ari_q25": 0.23384091115315722,
+      "ari_q75": 0.3438888868832781,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    "DBSCAN": {
+      "method": "DBSCAN",
+      "quantile": 0.5,
+      "eps": 1.437237278839255,
+      "n_clusters": 1,
+      "sizes": [
+        316
+      ],
+      "noise_n": 44,
+      "noise_share": 0.12222222222222222,
+      "silhouette": null,
+      "dbi": null,
+      "ari_median": null,
+      "ari_q25": null,
+      "ari_q75": null,
+      "valid_pairs": 0,
+      "common_coverage": 0.7920544668269497
+    }
+  },
+  "grid": [
+    {
+      "method": "KMeans",
+      "k": 2,
+      "n_clusters": 2,
+      "sizes": [
+        198,
+        162
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.14074830042618425,
+      "dbi": 2.333336871144286,
+      "ari_median": 0.0651645920439613,
+      "ari_q25": 0.028137757326229113,
+      "ari_q75": 0.6092921493782597,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "KMeans",
+      "k": 3,
+      "n_clusters": 3,
+      "sizes": [
+        141,
+        109,
+        110
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.14548181142426553,
+      "dbi": 1.9557816360017488,
+      "ari_median": 0.2490528890465293,
+      "ari_q25": 0.16000039569390032,
+      "ari_q75": 0.42714940611216273,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "KMeans",
+      "k": 4,
+      "n_clusters": 4,
+      "sizes": [
+        86,
+        99,
+        88,
+        87
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.1565640017894397,
+      "dbi": 1.70088099074034,
+      "ari_median": 0.3476683131895968,
+      "ari_q25": 0.2834446624479889,
+      "ari_q75": 0.5812762498708373,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "KMeans",
+      "k": 5,
+      "n_clusters": 5,
+      "sizes": [
+        79,
+        68,
+        70,
+        76,
+        67
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.16084480819406344,
+      "dbi": 1.5175177877172457,
+      "ari_median": 0.45174429842110125,
+      "ari_q25": 0.3090916901128021,
+      "ari_q75": 0.5148328264304449,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "KMeans",
+      "k": 6,
+      "n_clusters": 6,
+      "sizes": [
+        68,
+        50,
+        56,
+        72,
+        58,
+        56
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.1676799637476948,
+      "dbi": 1.417796418060048,
+      "ari_median": 0.498533348804039,
+      "ari_q25": 0.38569902002346174,
+      "ari_q75": 0.5971719003803012,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "Ward",
+      "k": 2,
+      "n_clusters": 2,
+      "sizes": [
+        183,
+        177
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.09500827824787414,
+      "dbi": 2.9283801443980977,
+      "ari_median": 0.041437721640299796,
+      "ari_q25": 0.0067741074811144,
+      "ari_q75": 0.06994980247383259,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "Ward",
+      "k": 3,
+      "n_clusters": 3,
+      "sizes": [
+        78,
+        105,
+        177
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.08821854853518767,
+      "dbi": 2.347590780763295,
+      "ari_median": 0.15057540235216824,
+      "ari_q25": 0.10284247271454128,
+      "ari_q75": 0.2810133757701913,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "Ward",
+      "k": 4,
+      "n_clusters": 4,
+      "sizes": [
+        62,
+        78,
+        105,
+        115
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.09322146118097636,
+      "dbi": 2.0457304544620145,
+      "ari_median": 0.2371805022679665,
+      "ari_q25": 0.16070039922596094,
+      "ari_q75": 0.3273921686063321,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "Ward",
+      "k": 5,
+      "n_clusters": 5,
+      "sizes": [
+        62,
+        78,
+        60,
+        45,
+        115
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.10987664941460237,
+      "dbi": 1.8226129658643593,
+      "ari_median": 0.3034539732003142,
+      "ari_q25": 0.23384091115315722,
+      "ari_q75": 0.3438888868832781,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "Ward",
+      "k": 6,
+      "n_clusters": 6,
+      "sizes": [
+        62,
+        78,
+        60,
+        45,
+        76,
+        39
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.11676411232811926,
+      "dbi": 1.624226079974796,
+      "ari_median": 0.30269426136739847,
+      "ari_q25": 0.2549154082199744,
+      "ari_q75": 0.33854565965759953,
+      "valid_pairs": 25,
+      "common_coverage": 1.0
+    },
+    {
+      "method": "DBSCAN",
+      "quantile": 0.1,
+      "eps": 1.1748292668525555,
+      "n_clusters": 2,
+      "sizes": [
+        6,
+        145
+      ],
+      "noise_n": 209,
+      "noise_share": 0.5805555555555556,
+      "silhouette": 0.07276230931165395,
+      "dbi": 1.2516094410300016,
+      "ari_median": 0.3892419215608782,
+      "ari_q25": 0.018271267338178382,
+      "ari_q75": 0.527587348339013,
+      "valid_pairs": 7,
+      "common_coverage": 0.1357789531147106
+    },
+    {
+      "method": "DBSCAN",
+      "quantile": 0.25,
+      "eps": 1.2761498233361428,
+      "n_clusters": 1,
+      "sizes": [
+        232
+      ],
+      "noise_n": 128,
+      "noise_share": 0.35555555555555557,
+      "silhouette": null,
+      "dbi": null,
+      "ari_median": null,
+      "ari_q25": null,
+      "ari_q75": null,
+      "valid_pairs": 0,
+      "common_coverage": 0.42850427669377406
+    },
+    {
+      "method": "DBSCAN",
+      "quantile": 0.5,
+      "eps": 1.437237278839255,
+      "n_clusters": 1,
+      "sizes": [
+        316
+      ],
+      "noise_n": 44,
+      "noise_share": 0.12222222222222222,
+      "silhouette": null,
+      "dbi": null,
+      "ari_median": null,
+      "ari_q25": null,
+      "ari_q75": null,
+      "valid_pairs": 0,
+      "common_coverage": 0.7920544668269497
+    },
+    {
+      "method": "DBSCAN",
+      "quantile": 0.75,
+      "eps": 1.6419685960733235,
+      "n_clusters": 1,
+      "sizes": [
+        346
+      ],
+      "noise_n": 14,
+      "noise_share": 0.03888888888888889,
+      "silhouette": null,
+      "dbi": null,
+      "ari_median": null,
+      "ari_q25": null,
+      "ari_q75": null,
+      "valid_pairs": 0,
+      "common_coverage": 0.931598025920684
+    },
+    {
+      "method": "DBSCAN",
+      "quantile": 0.9,
+      "eps": 1.8575509381174047,
+      "n_clusters": 1,
+      "sizes": [
+        357
+      ],
+      "noise_n": 3,
+      "noise_share": 0.008333333333333333,
+      "silhouette": null,
+      "dbi": null,
+      "ari_median": null,
+      "ari_q25": null,
+      "ari_q75": null,
+      "valid_pairs": 0,
+      "common_coverage": 0.9831037858593129
+    }
+  ],
+  "comparison_ari": 0.2096269288637604,
+  "scaling": [
+    {
+      "method": "KMeans",
+      "value": 6,
+      "ari_to_raw": 0.8874248008199569,
+      "joint_coverage": 1.0,
+      "noise_flips": 0,
+      "n_clusters": 6,
+      "sizes": [
+        69,
+        48,
+        56,
+        71,
+        58,
+        58
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.16729046548485868,
+      "dbi": 1.4145329047268953
+    },
+    {
+      "method": "Ward",
+      "value": 5,
+      "ari_to_raw": 0.3724006367862085,
+      "joint_coverage": 1.0,
+      "noise_flips": 0,
+      "n_clusters": 5,
+      "sizes": [
+        72,
+        97,
+        61,
+        61,
+        69
+      ],
+      "noise_n": 0,
+      "noise_share": 0.0,
+      "silhouette": 0.11809999052553863,
+      "dbi": 1.7125716677034415
+    },
+    {
+      "method": "DBSCAN",
+      "value": 1.3880836478861964,
+      "ari_to_raw": null,
+      "joint_coverage": 0.8777777777777778,
+      "noise_flips": 2,
+      "n_clusters": 1,
+      "sizes": [
+        318
+      ],
+      "noise_n": 42,
+      "noise_share": 0.11666666666666667,
+      "silhouette": null,
+      "dbi": null
+    }
+  ],
+  "composition": [
+    {
+      "method": "KMeans",
+      "group": 1,
+      "n": 68,
+      "failed": 3,
+      "failure_rate": 0.04411764705882353
+    },
+    {
+      "method": "KMeans",
+      "group": 2,
+      "n": 50,
+      "failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "method": "KMeans",
+      "group": 3,
+      "n": 56,
+      "failed": 12,
+      "failure_rate": 0.21428571428571427
+    },
+    {
+      "method": "KMeans",
+      "group": 4,
+      "n": 72,
+      "failed": 8,
+      "failure_rate": 0.1111111111111111
+    },
+    {
+      "method": "KMeans",
+      "group": 5,
+      "n": 58,
+      "failed": 6,
+      "failure_rate": 0.10344827586206896
+    },
+    {
+      "method": "KMeans",
+      "group": 6,
+      "n": 56,
+      "failed": 3,
+      "failure_rate": 0.05357142857142857
+    },
+    {
+      "method": "Ward",
+      "group": 1,
+      "n": 62,
+      "failed": 4,
+      "failure_rate": 0.06451612903225806
+    },
+    {
+      "method": "Ward",
+      "group": 2,
+      "n": 78,
+      "failed": 9,
+      "failure_rate": 0.11538461538461539
+    },
+    {
+      "method": "Ward",
+      "group": 3,
+      "n": 60,
+      "failed": 1,
+      "failure_rate": 0.016666666666666666
+    },
+    {
+      "method": "Ward",
+      "group": 4,
+      "n": 45,
+      "failed": 7,
+      "failure_rate": 0.15555555555555556
+    },
+    {
+      "method": "Ward",
+      "group": 5,
+      "n": 115,
+      "failed": 11,
+      "failure_rate": 0.09565217391304348
+    },
+    {
+      "method": "DBSCAN",
+      "group": -1,
+      "n": 44,
+      "failed": 8,
+      "failure_rate": 0.18181818181818182
+    },
+    {
+      "method": "DBSCAN",
+      "group": 1,
+      "n": 316,
+      "failed": 24,
+      "failure_rate": 0.0759493670886076
+    }
+  ],
+  "holdout_kmeans": {
+    "train_msd": 2.925535568961318,
+    "test_msd": 3.0682553011721128
+  }
+}
