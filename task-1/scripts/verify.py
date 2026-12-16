@@ -25,6 +25,49 @@ def check_scores(record, obs, pred):
     CLOSE(record.mape_ge1_pct, ape[abs(obs) >= 1].mean(), atol=1e-9)
 
 
+def check_regimes(train, test):
+    """Проверка влияния границ частичной нагрузки и знаков при экстраполяции."""
+    table = pd.read_csv(RESULTS / "regimes.csv").set_index(["target", "regime", "model"])
+    days = train.index.normalize().unique()
+    intervals = np.array_split(days[8:], 4)
+    for key, field in [("electric", "power_kw"), ("shaft", "shaft_power_kw")]:
+        for regime, low, high in [("partial", 3, 5.75), ("partial_core", 3.5, 5.5)]:
+            active = ((train.is_operate == 1) & (train.rotor_rpm >= .2*21.47)
+                      & (abs(train.pitch_deg + 5) <= 2)
+                      & train.wind_ms.between(low, high, inclusive="left"))
+            sample = train[active]
+            for model, power in [("mean", 0), ("linear", 1), ("wind_cube", 3)]:
+                obs, pred = [], []
+                for interval in intervals:
+                    fit = sample[sample.index < interval[0] - timedelta(days=1)]
+                    held = sample[sample.index.normalize().isin(interval)]
+                    if len(fit) < 3 or held.empty:
+                        continue
+                    a, b = np.polynomial.polynomial.polyfit(fit.wind_ms**power, fit[field], 1) \
+                        if power else (fit[field].mean(), 0.)
+                    pred.extend(a + b*held.wind_ms**power)
+                    obs.extend(held[field])
+                obs, pred = np.array(obs), np.array(pred)
+                row = table.loc[key, regime, model]
+                assert len(obs) == row.n_oof and len(sample) == row.n_train
+                CLOSE(row.rmse_oof, np.mean((obs-pred)**2)**.5)
+                CLOSE(row.mape_pct_oof, np.mean(abs((obs-pred)/obs))*100)
+            if regime == "partial":
+                a, b = np.polynomial.polynomial.polyfit(sample.wind_ms**3, sample[field], 1)
+                regulated = ((test.is_operate == 1) & (test.rotor_rpm >= .2*21.47)
+                             & (test.pitch_deg > -3) & test.wind_ms.between(5.75, 11, inclusive="left"))
+                points = test[regulated]
+                obs, pred = points[field], a + b*points.wind_ms**3
+                row = table.loc[key, "above_pitch", "partial_extrapolation"]
+                assert len(points) == row.n_test
+                CLOSE(row.bias, (obs-pred).mean())
+                CLOSE(row.rmse_test, ((obs-pred)**2).mean()**.5)
+                CLOSE(row.mape_pct_test, (abs((obs-pred)/obs)).mean()*100)
+                sign = -1 if key == "electric" else 1
+                assert (obs*sign > 0).all() and (pred*sign > 0).all()
+                CLOSE((abs(pred)-abs(obs)).mean(), -sign*row.bias)
+
+
 def main():
     data = pd.read_csv(ROOT / "data" / "observations.csv", parse_dates=["time"])
     active = data.is_operate + data.is_startup + data.is_shutdown > 0
@@ -77,6 +120,7 @@ def main():
                     else:
                         coef = np.linalg.lstsq(matrix[:len(train)][mask], y[mask], rcond=None)[0]
                         CLOSE(block.pred, matrix[train.index.get_indexer(block.time)] @ coef, atol=1e-8)
+    check_regimes(train, test)
     print("Сверены 58 тестовых окон, 261 прогноз по времени и 268 интерполяционных прогнозов"
           " для каждой из 11 моделей двух каналов.")
 
