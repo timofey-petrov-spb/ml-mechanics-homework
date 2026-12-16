@@ -35,6 +35,10 @@ def main():
         members = [r for r in runs.values() if r["id"] in net["finalist_ids"] and r["config_id"]==cid]
         groups.append(members)
     rep = runs[net["representative_id"]]
+    paired = [{r["seed"]:r["test"]["f1"] for r in group} for group in groups]
+    depth = np.array([paired[1][s]-paired[0][s] for s in net["seed_list"]])
+    check = net["activation_check"]
+    controls = [[r for r in check["rows"] if r["activation"]==act] for act in ("relu","tanh")]
     primary = next(g for g in groups if g[0]["config_id"]==net["primary_config"])
     physics = [runs[i] for i in net["physics_ids"]]
     diffs = np.array([ph["test"]["f1"]-next(r["test"]["f1"] for r in primary if r["seed"]==ph["seed"])
@@ -59,7 +63,8 @@ def main():
     template = env.from_string((ROOT/"report_template.tex.j2").read_text(encoding="utf-8"))
     tex = template.render(a=a,net=net,base=base,ct=control,di=diag,rt=rt,r=rep,groups=groups,
                           primary=primary,phys=physics,df=diffs,ms=mean_std,size=size,f1=f1,st=states,
-                          hist=epoch,arch=arch,ofat=ofat,n=num,mean=np.mean,
+                          hist=epoch,arch=arch,ofat=ofat,n=num,mean=np.mean,depth=depth,
+                          check=check,controls=controls,
                           relu=record(96,2,"relu"),tanh=record(96,2,"tanh"))
     (ROOT/"report.tex").write_text(tex,encoding="utf-8")
 

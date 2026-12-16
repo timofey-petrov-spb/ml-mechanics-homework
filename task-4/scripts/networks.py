@@ -168,6 +168,51 @@ def nested_indices(y, sizes):
     return result
 
 
+def activation_check(x, y, v, yv, val_indices, runs):
+    """Парный контроль чувствительности критерия остановки, только на валидации."""
+    clipped = v.clip(x.min(axis=0), x.max(axis=0))
+    changed = v != clipped
+    z = np.abs(StandardScaler().fit(x).transform(v))
+    extreme = z.max(axis=1).argsort()[::-1][:2]
+    additional, seconds, scores, curves = 0, 0., [], []
+    for activation in ACTIVATIONS:
+        cfg = Config(width=96, depth=2, activation=activation)
+        for seed in SEEDS:
+            existing = runs.get((cfg, seed, "raw", len(y)))
+            if existing is None:
+                raw = fit(x, y, v, yv, cfg, seed)
+                additional += 1
+                seconds += raw["seconds"]
+            else:
+                raw = existing[1]
+            alt = fit(x, y, clipped, yv, cfg, seed)
+            additional += 1
+            seconds += alt["seconds"]
+            # На общих эпохах градиенты и обновления должны в точности совпасть.
+            for h1, h2 in zip(raw["history"], alt["history"]):
+                if h1["train_loss"] != h2["train_loss"]:
+                    raise ValueError("Различаются траектории обучения парного контроля.")
+            for mode, fitted in [("raw", raw), ("clipped", alt)]:
+                for h in fitted["history"]:
+                    curves.append(dict(seed=seed, activation=activation, mode=mode, **h))
+            raw_scores = logits(raw, v)
+            losses = nn.functional.cross_entropy(raw_scores.double(), torch.as_tensor(yv),
+                                                 reduction="none").numpy()
+            scores.append(dict(activation=activation, seed=seed, epoch=raw["best_epoch"],
+                               epoch_clipped=alt["best_epoch"], stop=raw["stop_epoch"],
+                               stop_clipped=alt["stop_epoch"],
+                               two_row_share=float(losses[extreme].sum()/losses.sum()),
+                               raw=metrics(yv, raw_scores),
+                               fixed=metrics(yv, logits(raw, clipped)),
+                               clipped=metrics(yv, logits(alt, clipped))))
+    pd.DataFrame(curves).to_csv(OUT / "activation_history.csv", index=False)
+    return dict(rows=scores, extra_fits=additional, seconds=seconds,
+                n_rows=int(changed.any(axis=1).sum()), n_entries=int(changed.sum()),
+                source_rows=(val_indices[extreme]+1).tolist(),
+                columns=(z[extreme].argmax(axis=1)+1).tolist(),
+                max_z=z[extreme].max(axis=1).tolist())
+
+
 def experiment():
     from data import add_physics, load_split
     data = load_split()
@@ -221,6 +266,8 @@ def experiment():
         for seed in SEEDS[:3]:
             compute(primary, seed, n=n)
 
+    # Диагностический опыт не участвует в отборе моделей.
+    check = activation_check(x, y, v, yv, data["idx_val"], runs)
     # После фиксации всех решений раскрываем метки неизменяемого теста.
     test_x = {"raw": data["X_test"], "physics": add_physics(data["X_test"])}
     test_y = data["y_test"]
@@ -255,7 +302,8 @@ def experiment():
                    representative_id=runs[primary, representative, "raw", len(y)][0]["id"],
                    finalist_configs=[config_ids[cfg] for cfg in finalists],
                    seed_list=list(SEEDS), max_epochs=MAX_EPOCHS, patience=PATIENCE, sizes=sizes,
-                   fits=len(runs), seconds=sum(r["seconds"] for r in records),
+                   activation_check=check, fits=len(runs)+check["extra_fits"],
+                   seconds=sum(r["seconds"] for r in records)+check["seconds"],
                    torch_version=str(torch.__version__), threads=torch.get_num_threads(),
                    max_abs_z_train=float(np.abs(StandardScaler().fit_transform(x)).max()),
                    max_abs_z_val=float(np.abs(StandardScaler().fit(x).transform(v)).max()))
@@ -274,6 +322,21 @@ def draw(summary, hist):
     chosen = [rows[i] for i in summary["finalist_ids"]
               if rows[i]["config_id"] == summary["primary_config"]]
     colors = ["#294f75", "#ba4b36", "#4d8070", "#98713e", "#8668a0"]
+    control = pd.read_csv(OUT / "activation_history.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.6), layout="constrained")
+    for ax, activation, title in zip(axes, ACTIVATIONS, ["ReLU", r"$\tanh$"]):
+        pair = control[(control.seed == SEEDS[0]) & (control.activation == activation)]
+        for mode, color, style, label in [("raw", colors[1], "-", "Исходные значения"),
+                                          ("clipped", colors[0], "--", "После ограничения")]:
+            h = pair[pair["mode"] == mode]
+            best = h.loc[h.val_loss.idxmin()]
+            ax.plot(h.epoch, h.val_loss, color=color, ls=style, lw=1.5, label=label)
+            ax.scatter(best.epoch, best.val_loss, edgecolors=color, facecolors="none",
+                       s=38 if mode == "raw" else 15, zorder=4)
+        ax.set(title=title, xlabel="Эпоха", yscale="log")
+    axes[0].set_ylabel("Проверочная CE")
+    axes[1].legend(frameon=False, loc="upper right", fontsize=8)
+    save_plot(fig, "net_activation_check")
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.25), sharex=True, sharey=True,
                              layout="constrained")
     ordered = sorted(chosen, key=lambda a: a["seed"])

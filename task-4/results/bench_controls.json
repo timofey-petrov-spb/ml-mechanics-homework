@@ -30,7 +30,7 @@
     },
     "best_epoch": 78,
     "stop_epoch": 90,
-    "fit_seconds": 0.61174690000189
+    "fit_seconds": 0.666045099999792
   },
   "shuffled": {
     "network": {
@@ -49,6 +49,6 @@
     },
     "best_epoch": 9,
     "stop_epoch": 21,
-    "fit_seconds": 0.15362099999765633
+    "fit_seconds": 0.1621041000007608
   }
 }

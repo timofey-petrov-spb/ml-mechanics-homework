@@ -3,7 +3,7 @@
     {
       "method": "logistic",
       "value": 0.1,
-      "fit_seconds": 0.09628430000157095,
+      "fit_seconds": 0.09655629999997473,
       "val_macro_f1": 0.8591010372248882,
       "val_ba": 0.8605659810194528,
       "val_auc": 0.9871959556902202,
@@ -12,7 +12,7 @@
     {
       "method": "logistic",
       "value": 1.0,
-      "fit_seconds": 0.1906144000022323,
+      "fit_seconds": 0.19167430000015884,
       "val_macro_f1": 0.8972665747089672,
       "val_ba": 0.8980590028771419,
       "val_auc": 0.9921582343923167,
@@ -21,7 +21,7 @@
     {
       "method": "logistic",
       "value": 10.0,
-      "fit_seconds": 0.42470719999982975,
+      "fit_seconds": 0.4193225999997594,
       "val_macro_f1": 0.9132512584670663,
       "val_ba": 0.9136685704470305,
       "val_auc": 0.9936202981674849,
@@ -30,7 +30,7 @@
     {
       "method": "boosting",
       "value": 15,
-      "fit_seconds": 1.47814610000205,
+      "fit_seconds": 1.4828134999997928,
       "val_macro_f1": 0.994370249494381,
       "val_ba": 0.9943702494954266,
       "val_auc": 0.9999209004249742,
@@ -39,7 +39,7 @@
     {
       "method": "boosting",
       "value": 31,
-      "fit_seconds": 1.8633554999978514,
+      "fit_seconds": 1.9249612999992678,
       "val_macro_f1": 0.9918645300331715,
       "val_ba": 0.9918624125048311,
       "val_auc": 0.9999247572670633,
@@ -49,7 +49,7 @@
   "chosen": {
     "logistic": {
       "value": 10.0,
-      "fit_seconds": 0.42470719999982975,
+      "fit_seconds": 0.4193225999997594,
       "n_parameters": 539,
       "n_iterations": 480,
       "train": {
@@ -664,7 +664,7 @@
     },
     "boosting": {
       "value": 15,
-      "fit_seconds": 1.47814610000205,
+      "fit_seconds": 1.4828134999997928,
       "n_iterations": 120,
       "n_trees": 1320,
       "train": {
@@ -1279,6 +1279,6 @@
     }
   },
   "selection": "val_macro_f1",
-  "fit_seconds_total": 4.053107500003534,
-  "wall_seconds": 7.859601299998758
+  "fit_seconds_total": 4.115327999998954,
+  "wall_seconds": 7.857465099999899
 }
